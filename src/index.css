@@ -1,0 +1,316 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Gamer/Cyberpunk Design System - All colors in HSL */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+/* Scan line animation for Marmoset style */
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.animate-scan-line {
+  animation: scan-line 2s linear infinite;
+}
+
+@layer base {
+  :root {
+    /* Core Dark Theme - Cyberpunk Gamer */
+    --background: 240 15% 5%;
+    --foreground: 180 100% 95%;
+
+    --card: 240 20% 8%;
+    --card-foreground: 180 100% 95%;
+
+    --popover: 240 20% 10%;
+    --popover-foreground: 180 100% 95%;
+
+    /* Neon Cyan Primary */
+    --primary: 180 100% 50%;
+    --primary-foreground: 240 15% 5%;
+
+    /* Neon Purple Secondary */
+    --secondary: 280 100% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted for subtle elements */
+    --muted: 240 15% 15%;
+    --muted-foreground: 220 10% 60%;
+
+    /* Neon Pink Accent */
+    --accent: 320 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Neon Green for success/highlights */
+    --success: 150 100% 50%;
+    --success-foreground: 240 15% 5%;
+
+    /* Neon Orange for warnings */
+    --warning: 30 100% 55%;
+    --warning-foreground: 240 15% 5%;
+
+    --destructive: 0 100% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 280 50% 30%;
+    --input: 240 20% 15%;
+    --ring: 180 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom Gamer Colors */
+    --neon-cyan: 180 100% 50%;
+    --neon-purple: 280 100% 60%;
+    --neon-pink: 320 100% 60%;
+    --neon-green: 150 100% 50%;
+    --neon-orange: 30 100% 55%;
+    --neon-blue: 220 100% 60%;
+
+    /* Gradients */
+    --gradient-gamer: linear-gradient(135deg, hsl(var(--neon-cyan)), hsl(var(--neon-purple)), hsl(var(--neon-pink)));
+    --gradient-cyber: linear-gradient(180deg, hsl(240 15% 5%), hsl(280 30% 10%));
+    --gradient-neon: linear-gradient(90deg, hsl(var(--neon-cyan)), hsl(var(--neon-green)));
+
+    /* Glows */
+    --glow-cyan: 0 0 30px hsl(var(--neon-cyan) / 0.6);
+    --glow-purple: 0 0 30px hsl(var(--neon-purple) / 0.6);
+    --glow-pink: 0 0 30px hsl(var(--neon-pink) / 0.6);
+
+    /* Sidebar */
+    --sidebar-background: 240 20% 6%;
+    --sidebar-foreground: 180 100% 95%;
+    --sidebar-primary: 180 100% 50%;
+    --sidebar-primary-foreground: 240 15% 5%;
+    --sidebar-accent: 280 100% 60%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 280 50% 25%;
+    --sidebar-ring: 180 100% 50%;
+  }
+
+  .dark {
+    /* Same as root - dark by default */
+    --background: 240 15% 5%;
+    --foreground: 180 100% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-rajdhani;
+    background-image: 
+      radial-gradient(ellipse at top, hsl(280 30% 8%) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom, hsl(240 20% 5%) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-orbitron tracking-wider;
+  }
+}
+
+@layer components {
+  /* Neon Text Effects */
+  .text-glow-cyan {
+    text-shadow: 0 0 10px hsl(var(--neon-cyan)), 0 0 20px hsl(var(--neon-cyan)), 0 0 40px hsl(var(--neon-cyan) / 0.5);
+  }
+
+  .text-glow-purple {
+    text-shadow: 0 0 10px hsl(var(--neon-purple)), 0 0 20px hsl(var(--neon-purple)), 0 0 40px hsl(var(--neon-purple) / 0.5);
+  }
+
+  .text-glow-pink {
+    text-shadow: 0 0 10px hsl(var(--neon-pink)), 0 0 20px hsl(var(--neon-pink)), 0 0 40px hsl(var(--neon-pink) / 0.5);
+  }
+
+  /* Neon Border Effects */
+  .border-glow {
+    box-shadow: 
+      0 0 5px hsl(var(--neon-cyan)),
+      0 0 10px hsl(var(--neon-cyan) / 0.5),
+      inset 0 0 5px hsl(var(--neon-cyan) / 0.1);
+  }
+
+  .border-glow-purple {
+    box-shadow: 
+      0 0 5px hsl(var(--neon-purple)),
+      0 0 10px hsl(var(--neon-purple) / 0.5),
+      inset 0 0 5px hsl(var(--neon-purple) / 0.1);
+  }
+
+  /* Animated Background Grid */
+  .cyber-grid {
+    background-image: 
+      linear-gradient(hsl(var(--neon-cyan) / 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--neon-cyan) / 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: grid-move 20s linear infinite;
+  }
+
+  @keyframes grid-move {
+    0% { background-position: 0 0; }
+    100% { background-position: 50px 50px; }
+  }
+
+  /* Floating Animation */
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  /* Pulse Glow Animation */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { 
+      box-shadow: 0 0 5px hsl(var(--neon-cyan)), 0 0 10px hsl(var(--neon-cyan) / 0.5);
+    }
+    50% { 
+      box-shadow: 0 0 20px hsl(var(--neon-cyan)), 0 0 40px hsl(var(--neon-cyan) / 0.8);
+    }
+  }
+
+  /* Glitch Effect */
+  .glitch {
+    animation: glitch 1s linear infinite;
+  }
+
+  @keyframes glitch {
+    2%, 64% { transform: translate(2px, 0) skew(0deg); }
+    4%, 60% { transform: translate(-2px, 0) skew(0deg); }
+    62% { transform: translate(0, 0) skew(5deg); }
+  }
+
+  /* Scanning Line Effect */
+  .scan-line {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scan-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsl(var(--neon-cyan)), transparent);
+    animation: scan 3s linear infinite;
+  }
+
+  @keyframes scan {
+    0% { top: 0%; }
+    100% { top: 100%; }
+  }
+
+  /* Card Hover Effect */
+  .card-hover {
+    transition: all 0.3s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 
+      0 0 20px hsl(var(--neon-cyan) / 0.4),
+      0 20px 40px hsl(0 0% 0% / 0.3);
+  }
+
+  /* Neon Button */
+  .btn-neon {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .btn-neon::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .btn-neon:hover::before {
+    left: 100%;
+  }
+
+  /* Rotating Border */
+  .rotating-border {
+    position: relative;
+  }
+
+  .rotating-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: conic-gradient(from 0deg, hsl(var(--neon-cyan)), hsl(var(--neon-purple)), hsl(var(--neon-pink)), hsl(var(--neon-cyan)));
+    border-radius: inherit;
+    animation: rotate-border 4s linear infinite;
+    z-index: -1;
+  }
+
+  @keyframes rotate-border {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Character Showcase */
+  .character-glow {
+    filter: drop-shadow(0 0 10px hsl(var(--neon-cyan))) drop-shadow(0 0 20px hsl(var(--neon-purple) / 0.5));
+  }
+
+  /* Particle Effect Background */
+  .particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+}
+
+@layer utilities {
+  .font-orbitron {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .font-rajdhani {
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--neon-cyan)), hsl(var(--neon-purple)), hsl(var(--neon-pink)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-gamer {
+    background: linear-gradient(135deg, hsl(var(--neon-cyan) / 0.1), hsl(var(--neon-purple) / 0.1), hsl(var(--neon-pink) / 0.1));
+  }
+
+  .bg-gradient-cyber {
+    background: linear-gradient(180deg, hsl(240 15% 8%), hsl(280 30% 5%));
+  }
+}
